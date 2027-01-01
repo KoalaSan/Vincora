@@ -1,23 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:aapt="http://schemas.android.com/aapt"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="768"
-    android:viewportHeight="768">
-    <!-- The owner's mark (Kontakty-icon package, 17 Nov 2026), drawn on a 512 grid and moved by 128 into the adaptive icon's safe zone. -->
-    <group android:translateX="128" android:translateY="128">
-        <path
-            android:pathData="M184,180 a72,72 0 1,0 144,0 a72,72 0 1,0 -144,0 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient android:type="linear" android:startX="134" android:startY="108" android:endX="378" android:endY="412" android:startColor="#FFFF8AB4" android:endColor="#FFC2185B" />
-            </aapt:attr>
-        </path>
-        <path
-            android:pathData="M134,398 V390 C134,326 188,286 256,286 C324,286 378,326 378,390 V398 Q378,412 364,412 H148 Q134,412 134,398 Z">
-            <aapt:attr name="android:fillColor">
-                <gradient android:type="linear" android:startX="134" android:startY="108" android:endX="378" android:endY="412" android:startColor="#FFFF8AB4" android:endColor="#FFC2185B" />
-            </aapt:attr>
-        </path>
-    </group>
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <!-- Original Vincora mark: a contact profile held between interlocking green and purple arcs. -->
+    <path android:strokeColor="#FF2E7D5B" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M36,51 C32,43 35,34 43,31 C49,29 55,30 60,34" />
+    <path android:strokeColor="#FF7950C4" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M72,57 C76,65 73,74 65,77 C59,79 53,78 48,74" />
+    <path android:fillColor="#FF2E7D5B" android:pathData="M54,37 A10,10 0 1,0 54,57 A10,10 0 1,0 54,37 Z" />
+    <path android:fillColor="#FF7950C4" android:pathData="M34,72 C34,64 43,58 54,58 C65,58 74,64 74,72 L74,74 L34,74 Z" />
 </vector>

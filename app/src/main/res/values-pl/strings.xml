@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Kontakty</string>
+    <string name="app_name">Vincora</string>
 
     <!-- Common -->
     <string name="button_cancel">Anuluj</string>
@@ -325,8 +325,8 @@
     <!-- First run -->
     <string name="label_step">Krok %1$d z %2$d</string>
     <string name="msg_wizard_access">Aplikacja pokazuje i zmienia kontakty zapisane w systemie. Potrzebuje do tego dostępu do kontaktów.</string>
-    <string name="label_no_internet">Bez Internetu</string>
-    <string name="desc_no_internet">Aplikacja nigdy nie łączy się z Internetem.</string>
+    <string name="label_no_internet">Kontakty pozostają w telefonie</string>
+    <string name="desc_no_internet">Aplikacja używa sieci tylko do sprawdzania i pobierania własnych aktualizacji z GitHub.</string>
     <string name="label_sync_by_others">Konta synchronizują inne aplikacje</string>
     <string name="desc_sync_by_others">Na przykład DAVx⁵ z Nextcloudem.</string>
     <string name="button_not_now">Nie teraz</string>
@@ -419,7 +419,7 @@
     <string name="label_licenses">Licencje open source</string>
     <string name="desc_licenses">Składniki open source użyte w aplikacji</string>
     <string name="title_about_source">Kod źródłowy</string>
-    <string name="msg_about_privacy">Aplikacja nie ma dostępu do Internetu. Kontakty przechowuje system, a synchronizują je aplikacje obsługujące konta.</string>
+    <string name="msg_about_privacy">Kontakty przechowuje system, a synchronizują je aplikacje obsługujące konta. Vincora korzysta z sieci tylko dla własnych aktualizacji z GitHub i nie wysyła kontaktów.</string>
 
     <!-- Zapis do konta synchronizowanego (decyzje właściciela D1–D4, 18.11.2026) -->
     <string name="label_sending">Wysyłanie na serwer (konto: %1$s)…</string>
@@ -448,4 +448,17 @@
     <string name="label_no_country_code">Bez kodu kraju</string>
     <string name="content_description_country">Kod kraju: %1$s</string>
     <string name="msg_upload_rejected_kept">Serwer nie przyjął zmian (konto: %1$s). Zostały zapisane w tym telefonie.</string>
+    <string name="title_vincora_appearance">Wygląd</string>
+    <string name="label_vincora_theme">Motyw</string>
+    <string name="label_vincora_material_you">Material You</string>
+    <string name="desc_vincora_material_you">Użyj kolorów tapety zamiast zielono-fioletowej palety Vincora.</string>
+    <string name="label_vincora_system">Jak w systemie</string>
+    <string name="label_vincora_light">Jasny</string>
+    <string name="label_vincora_dark">Ciemny</string>
+    <string name="label_vincora_amoled">Czarny AMOLED</string>
+    <string name="label_vincora_updates">Sprawdź aktualizacje</string>
+    <string name="desc_vincora_updates">Sprawdź oficjalne wydanie Vincora na GitHub. Kontakty nie są wysyłane.</string>
+    <string name="title_vincora_upstream">Oryginalny projekt: HKr Contacts</string>
+    <string name="label_vincora_report">Zgłoś problem</string>
+    <string name="desc_vincora_report">Opcjonalny raport techniczny; przejrzyj szkic przed otwarciem GitHub. Kontakty nigdy nie są dołączane.</string>
 </resources>

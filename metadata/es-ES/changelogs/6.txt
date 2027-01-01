@@ -1,0 +1,8 @@
+v0.1.0
+
+Cambios:
+- Identidad e icono propios de Vincora, basada en HKr Contacts.
+- Material 3 verde y morado, temas del sistema/claro/oscuro/AMOLED y Material You opcional.
+- Actualizaciones desde GitHub, verificadas y confirmadas por el usuario.
+- Informes opcionales con diagnóstico local y vista previa.
+- Traducción inicial de Ajustes al español. Los contactos siguen almacenados en Android.

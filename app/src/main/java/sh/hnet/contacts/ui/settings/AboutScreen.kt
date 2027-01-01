@@ -35,7 +35,8 @@ import sh.hnet.contacts.ui.components.SettingsNote
 import sh.hnet.contacts.ui.components.SettingsPage
 
 /** Where the source lives; handed to the browser. */
-const val SOURCE_ADDRESS = "git.hnet.sh/hkr/contacts"
+const val SOURCE_ADDRESS = "github.com/KoalaSan/Vincora"
+private const val UPSTREAM_ADDRESS = "git.hnet.sh/hkr/contacts"
 
 /**
  * Settings › About, as ComfyChair's: the app's mark, name and version, then What's new (badge New
@@ -86,6 +87,15 @@ fun AboutScreen(onBack: () -> Unit, onOpenWhatsNew: () -> Unit, onOpenLicense: (
                 SettingsLinkRow(shapes, R.drawable.ic_code, stringResource(R.string.title_about_source), SOURCE_ADDRESS) {
                     try {
                         context.startActivity(Intent(Intent.ACTION_VIEW, "https://$SOURCE_ADDRESS".toUri()))
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(context, noBrowser, Toast.LENGTH_SHORT).show()
+                    }
+                }
+            }
+            row { shapes ->
+                SettingsLinkRow(shapes, R.drawable.ic_code, stringResource(R.string.title_vincora_upstream), UPSTREAM_ADDRESS) {
+                    try {
+                        context.startActivity(Intent(Intent.ACTION_VIEW, "https://$UPSTREAM_ADDRESS".toUri()))
                     } catch (_: ActivityNotFoundException) {
                         Toast.makeText(context, noBrowser, Toast.LENGTH_SHORT).show()
                     }

@@ -1,4 +1,4 @@
-Contacts is a private address book for Android. It shows and changes the contacts kept in the phone’s own contacts storage and has no access to the Internet: syncing is left to the apps that manage your accounts, for example DAVx⁵ with Nextcloud or any other CardDAV server. No account of its own, no ads, no analytics.
+Vincora is a private address book based on HKr Contacts. It shows and changes the contacts kept in the phone’s own contact storage. Network access is only for GitHub updates and contact sync remains with your account apps, for example DAVx⁵ with Nextcloud or another CardDAV server. No account of its own, no ads, no analytics.
 
 List and search:
 - Favorites at the top, then the contacts under their letters, sorted by last name or by first name

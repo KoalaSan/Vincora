@@ -1,18 +1,24 @@
-# <img src="metadata/en-US/icon.png" width="42"/> Contacts
+# Vincora
 
-A private address book for Android: the contacts already on your phone, with favorites, search in every field, merging of duplicates and vCard import and export, and no Internet access.
+A private address book for Android: the contacts already on your phone, with favorites, search in every field, merging of duplicates and vCard import and export, with local contact storage and a dedicated GitHub updater.
 
-**Current version**: v0.2.3
+**Development version**: 0.1.0 (versionCode 6)
 
-Source code and releases: [git.hnet.sh/hkr/contacts](https://git.hnet.sh/hkr/contacts)
+Source code and releases: [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora)
 
-Bug reports and feature requests: [github.com/legal-hkr/contacts](https://github.com/legal-hkr/contacts/issues)
+Based on [HKr Contacts](https://git.hnet.sh/hkr/contacts) v0.2.3, commit `4229db1c8f965f8bb5d9ed7052de4f0b5f598286` (copyright and history retained; GPL-3.0).
+
+Vincora bug reports: [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora/issues). The original project retains its own [upstream issues](https://github.com/legal-hkr/contacts/issues).
 
 ## Overview
 
-Contacts shows and changes the contacts kept in the phone’s own contacts storage. It never connects to the Internet: syncing is left to the apps that manage your accounts, for example [DAVx⁵](https://www.davx5.com/) with Nextcloud or any other CardDAV server. No account of its own, no ads, no analytics.
+Vincora shows and changes contacts kept in Android’s contact provider. Account sync remains the responsibility of your selected account apps, e.g. [DAVx⁵](https://www.davx5.com/) with CardDAV. Vincora itself only uses the network for its own GitHub release checks and downloads; it does not transmit the address book. No accounts of its own, ads, or analytics.
 
-## Screenshots
+Appearance: the shared green/purple Material 3 palette, persisted System/Light/Dark/AMOLED themes, and opt-in Material You. Original contacts features are preserved.
+
+Optional reports: Settings → Report a problem stores only bounded local technical crash summaries (no exception messages or contact data). The user can clear diagnostics, choose whether to include crash summaries, review the exact text, and then optionally open a GitHub issue draft in their browser. Nothing is automatically uploaded.
+
+## Upstream screenshots (not verified Vincora screenshots)
 
 <img src="metadata/en-US/images/phoneScreenshots/1.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/2.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/3.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/4.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/5.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/6.png" width="200"/>
 
@@ -61,12 +67,13 @@ Contacts shows and changes the contacts kept in the phone’s own contacts stora
 
 - **List**: Sort order, name format, a company line, avatar colors
 - **Backup and restore** of settings to a file you choose; contacts are never in it
-- **Language**: English or Polish, independent of the system language
+- **Language**: English or Polish, independent of the system language; initial Spanish strings for appearance, updates and main settings (partial)
 
 ## Permissions
 
 - **Contacts** (read and write): The contacts themselves
-- No Internet permission
+- **Internet**: only the app’s GitHub release metadata and APK downloads
+- **Request install packages**: hand verified update APKs to Android’s installer with user confirmation
 
 ## Requirements
 
@@ -75,8 +82,8 @@ Contacts shows and changes the contacts kept in the phone’s own contacts stora
 ## Building
 
 ```bash
-git clone https://git.hnet.sh/hkr/contacts.git
-cd contacts
+git clone https://github.com/KoalaSan/Vincora.git
+cd Vincora
 ./gradlew assembleDebug
 ```
 
@@ -84,10 +91,7 @@ Set the Android SDK path in `local.properties` (`sdk.dir=…`) first. Unit tests
 
 ## Contributing
 
-Development happens on [git.hnet.sh](https://git.hnet.sh/hkr/contacts), where the releases are published too. The [GitHub repository](https://github.com/legal-hkr/contacts) is a read-only mirror, updated on every push, and the place to report problems:
-
-- **Issues**: Open them on [GitHub](https://github.com/legal-hkr/contacts/issues), with the app version and your Android version
-- **Pull requests**: Welcome on GitHub as well, but they can’t be merged there – accepted changes are applied on git.hnet.sh and reach the mirror from there, so the pull request itself ends up closed rather than merged
+Vincora changes and releases will be maintained at [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora). The original project is independently maintained at [git.hnet.sh/hkr/contacts](https://git.hnet.sh/hkr/contacts); upstream issues and source remain available through its [read-only GitHub mirror](https://github.com/legal-hkr/contacts).
 
 ## Tech stack
 

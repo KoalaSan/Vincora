@@ -13,14 +13,17 @@ android {
     buildToolsVersion = "37.0.0"
 
     defaultConfig {
-        applicationId = "sh.hnet.contacts"
+        applicationId = "es.koalasan.vincora"
         minSdk = 34
         targetSdk = 37
-        versionCode = 5
-        versionName = "v0.2.3"
+        versionCode = 6
+        versionName = "0.1.0"
     }
 
     buildTypes {
+        debug {
+            applicationIdSuffix = ".debug"
+        }
         release {
             // R8: unused code and resources out, the rest renamed (rules in proguard-rules.pro)
             isMinifyEnabled = true
@@ -42,7 +45,7 @@ android {
     androidResources {
         generateLocaleConfig = true
         // Libraries' translations limited to the app's languages
-        localeFilters += listOf("en", "pl")
+        localeFilters += listOf("en", "pl", "es")
     }
     // F-Droid: no dependency metadata blob in the APK
     dependenciesInfo {

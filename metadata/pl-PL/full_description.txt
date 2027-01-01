@@ -1,4 +1,4 @@
-Kontakty to prywatna książka adresowa na Androida. Pokazuje i zmienia kontakty zapisane w telefonie i nie ma dostępu do Internetu: synchronizacją zajmują się aplikacje obsługujące konta, na przykład DAVx⁵ z Nextcloudem albo dowolnym innym serwerem CardDAV. Bez własnego konta, bez reklam, bez analityki.
+Vincora to prywatna książka adresowa dla Androida, oparta na HKr Contacts. Kontakty pozostają w systemowej bazie kontaktów; aplikacja używa Internetu wyłącznie do własnych aktualizacji z GitHub. Synchronizację prowadzą aplikacje obsługujące konta. Bez reklam i analityki.
 
 Lista i wyszukiwanie:
 - Ulubione na górze, dalej kontakty pod literami, według nazwiska albo imienia

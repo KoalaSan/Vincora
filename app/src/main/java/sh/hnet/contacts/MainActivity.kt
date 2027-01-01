@@ -11,6 +11,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import es.koalasan.suite.update.SuiteUpdates
 import sh.hnet.contacts.about.WhatsNew
 import sh.hnet.contacts.ui.ContactsApp
 import sh.hnet.contacts.ui.Screen
@@ -31,6 +32,10 @@ class MainActivity : ComponentActivity() {
         }
         setContent {
             ContactsTheme { ContactsApp(asked, onOpened = { asked = null }) }
+        }
+        // Avoid interrupting another app’s create-contact, import or widget request.
+        if (savedInstanceState == null && asked == null && intent.action == Intent.ACTION_MAIN) {
+            SuiteUpdates.attach(this, "KoalaSan/Vincora")
         }
     }
 
@@ -73,7 +78,7 @@ class MainActivity : ComponentActivity() {
             else -> return null
         }
         // Only files another app hands over: an explicit intent could name a file:// path or the app's own share folder, which the app would then read with its own rights
-        val handed = uris.filter { it.scheme == ContentResolver.SCHEME_CONTENT && it.authority != "$packageName.files" }
+        val handed = uris.filter { it.scheme == ContentResolver.SCHEME_CONTENT && it.authority !in setOf("$packageName.files", "$packageName.suiteupdates") }
         if (handed.isEmpty()) return null
         return Screen.Import(handed.map { it.toString() }, external = true)
     }

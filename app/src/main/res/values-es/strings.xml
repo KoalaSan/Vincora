@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Vincora</string>
+    <string name="title_vincora_appearance">Apariencia</string>
+    <string name="label_vincora_theme">Tema</string>
+    <string name="label_vincora_material_you">Material You</string>
+    <string name="desc_vincora_material_you">Usa los colores del fondo de pantalla en lugar del tema verde y morado de Vincora.</string>
+    <string name="label_vincora_system">Seguir el sistema</string>
+    <string name="label_vincora_light">Claro</string>
+    <string name="label_vincora_dark">Oscuro</string>
+    <string name="label_vincora_amoled">Negro AMOLED</string>
+    <string name="label_vincora_updates">Buscar actualizaciones</string>
+    <string name="desc_vincora_updates">Comprueba la versión oficial de Vincora en GitHub. Nunca se envían contactos.</string>
+    <string name="title_vincora_upstream">Proyecto original: HKr Contacts</string>
+    <string name="label_no_internet">Los contactos se quedan en tu teléfono</string>
+    <string name="desc_no_internet">La aplicación solo utiliza la red para comprobar o descargar sus actualizaciones desde GitHub.</string>
+    <string name="msg_about_privacy">Los contactos se guardan en Android y las aplicaciones de tus cuentas gestionan su sincronización. Vincora solo usa Internet para buscar o descargar sus actualizaciones desde GitHub y no envía contactos.</string>
+    <string name="title_settings">Ajustes</string>
+    <string name="content_description_settings">Ajustes</string>
+    <string name="title_settings_group_app">Aplicación</string>
+    <string name="title_settings_group_data">Datos</string>
+    <string name="title_settings_language">Idioma</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
+    <string name="title_settings_about">Acerca de</string>
+    <string name="title_about_source">Código fuente</string>
+    <string name="button_save">Guardar</string>
+    <string name="button_cancel">Cancelar</string>
+    <string name="label_version_value">Versión %s</string>
+    <string name="title_accounts">Cuentas</string>
+    <string name="title_backup">Copia de seguridad</string>
+    <string name="title_settings_reset">Restablecer</string>
+    <string name="label_settings_list">Lista</string>
+    <string name="label_settings_contacts">Contactos</string>
+    <string name="title_duplicates">Duplicados</string>
+    <string name="label_import_file">Importar archivo</string>
+    <string name="label_export_all">Exportar todos</string>
+    <string name="button_open_contacts">Abrir Vincora</string>
+    <string name="label_vincora_report">Reportar un problema</string>
+    <string name="desc_vincora_report">Informe técnico opcional: revisa el borrador antes de abrir GitHub. Nunca se incluyen contactos.</string>
+</resources>

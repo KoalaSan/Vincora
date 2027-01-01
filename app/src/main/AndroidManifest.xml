@@ -2,9 +2,11 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- The contacts, read and written; nothing else, never the network (owner's decision, 16 Nov 2026; no READ_SYNC_SETTINGS, 17 Nov 2026). -->
+    <!-- Contacts remain on Android’s provider; network access is solely for fetching Vincora releases. -->
     <uses-permission android:name="android.permission.READ_CONTACTS" />
     <uses-permission android:name="android.permission.WRITE_CONTACTS" />
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.REQUEST_INSTALL_PACKAGES" />
 
     <!-- The apps that sync contacts (DAVx⁵), seen by the app: without them the system leaves their sync adapters out of getSyncAdapterTypes(), so their accounts counted as read-only and new contacts could go only to the phone, and their accounts had no app name or icon (package visibility, as Calendar's) -->
     <queries>
@@ -21,6 +23,7 @@
     <application
         android:name=".ContactsApplication"
         android:allowBackup="false"
+        android:usesCleartextTraffic="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:icon="@mipmap/ic_launcher"
         android:roundIcon="@mipmap/ic_launcher_round"
@@ -113,6 +116,16 @@
             <meta-data
                 android:name="android.support.FILE_PROVIDER_PATHS"
                 android:resource="@xml/file_paths" />
+        </provider>
+        <!-- The updater can only hand APKs in its private cache to Android’s installer. Separate provider from vCard sharing. -->
+        <provider
+            android:name=".VincoraUpdateProvider"
+            android:authorities="${applicationId}.suiteupdates"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/suite_update_paths" />
         </provider>
     </application>
 

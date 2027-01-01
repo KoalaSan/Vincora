@@ -40,6 +40,7 @@ val appLanguages = listOf(
     AppLanguage("", R.string.language_system_default),
     AppLanguage("en", R.string.language_name_en),
     AppLanguage("pl", R.string.language_name_pl),
+    AppLanguage("es", R.string.language_name_es),
 )
 
 /** The app's language tag; empty when it follows the system. */

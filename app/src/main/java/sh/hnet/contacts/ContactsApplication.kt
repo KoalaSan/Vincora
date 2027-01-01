@@ -1,6 +1,7 @@
 package sh.hnet.contacts
 
 import android.app.Application
+import es.koalasan.suite.report.SuiteReports
 import android.content.res.Configuration
 import android.content.res.Resources
 import android.os.SystemClock
@@ -134,6 +135,7 @@ class ContactsApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
+        SuiteReports.install(applicationContext)
         // The regions the numbers' keys read national numbers in (as Dialer's), before anything compares numbers
         NumberKeys.homeRegion = systemRegion()
         NumberKeys.region = contacts.keyRegion()

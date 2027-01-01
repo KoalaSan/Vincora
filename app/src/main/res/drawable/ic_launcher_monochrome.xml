@@ -1,14 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <vector xmlns:android="http://schemas.android.com/apk/res/android"
-    android:width="108dp"
-    android:height="108dp"
-    android:viewportWidth="768"
-    android:viewportHeight="768">
-    <!-- The owner's mark (Kontakty-icon package, 17 Nov 2026), drawn on a 512 grid and moved by 128 into the adaptive icon's safe zone. -->
-    <group android:translateX="128" android:translateY="128">
-        <path
-            android:pathData="M184,180 a72,72 0 1,0 144,0 a72,72 0 1,0 -144,0 Z M134,398 V390 C134,326 188,286 256,286 C324,286 378,326 378,390 V398 Q378,412 364,412 H148 Q134,412 134,398 Z"
-            android:fillType="evenOdd"
-            android:fillColor="#FF000000" />
-    </group>
+    android:width="108dp" android:height="108dp" android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FF000000" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M36,51 C32,43 35,34 43,31 C49,29 55,30 60,34" />
+    <path android:strokeColor="#FF000000" android:strokeWidth="7" android:strokeLineCap="round"
+        android:pathData="M72,57 C76,65 73,74 65,77 C59,79 53,78 48,74" />
+    <path android:fillColor="#FF000000" android:pathData="M54,37 A10,10 0 1,0 54,57 A10,10 0 1,0 54,37 Z M34,72 C34,64 43,58 54,58 C65,58 74,64 74,72 L74,74 L34,74 Z" />
 </vector>

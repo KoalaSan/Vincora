@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Contacts</string>
+    <string name="app_name">Vincora</string>
 
     <!-- Common -->
     <string name="button_cancel">Cancel</string>
@@ -329,8 +329,8 @@
     <!-- First run -->
     <string name="label_step">Step %1$d of %2$d</string>
     <string name="msg_wizard_access">The app shows and changes the contacts saved in the system. To do that, it needs access to contacts.</string>
-    <string name="label_no_internet">No Internet</string>
-    <string name="desc_no_internet">The app never connects to the Internet.</string>
+    <string name="label_no_internet">Contacts stay on your phone</string>
+    <string name="desc_no_internet">The app only uses the network to check or download its own updates from GitHub.</string>
     <string name="label_sync_by_others">Other apps sync the accounts</string>
     <string name="desc_sync_by_others">For example, DAVx⁵ with Nextcloud.</string>
     <string name="button_not_now">Not now</string>
@@ -426,7 +426,7 @@
     <string name="label_apache_license" translatable="false">Apache License 2.0</string>
     <string name="label_bsd_license" translatable="false">BSD 3-Clause License</string>
     <string name="title_about_source">Source code</string>
-    <string name="msg_about_privacy">The app has no access to the Internet. Contacts are kept by the system and synced by the apps that manage your accounts.</string>
+    <string name="msg_about_privacy">Contacts stay in Android’s contact storage; your account apps handle sync. Vincora only uses the network to check or download its own updates from GitHub and does not send contacts.</string>
 
     <!-- Saving to an account that syncs (the owner's D1–D4, 18 Nov 2026) -->
     <string name="label_sending">Sending to the server (account: %1$s)…</string>
@@ -439,9 +439,9 @@
     <!-- Widgets (SPEC §14, §17.8) -->
     <string name="title_widget_favorites">Favorites</string>
     <string name="desc_widget_favorites">Starred contacts with their photos</string>
-    <string name="msg_widget_no_favorites">No favorites. Star a contact in the Contacts app.</string>
+    <string name="msg_widget_no_favorites">No favorites. Star a contact in Vincora.</string>
     <string name="msg_widget_no_permission">No access to contacts.</string>
-    <string name="button_open_contacts">Open Contacts</string>
+    <string name="button_open_contacts">Open Vincora</string>
     <string name="title_widget_contact">Contact</string>
     <string name="desc_widget_contact">One contact with Call and Message buttons.</string>
     <string name="title_choose_contact">Choose a contact</string>
@@ -455,4 +455,18 @@
     <string name="label_no_country_code">No country code</string>
     <string name="content_description_country">Country code: %1$s</string>
     <string name="msg_upload_rejected_kept">The server didn’t accept the changes (account: %1$s). They’re saved on this phone.</string>
+    <string name="title_vincora_appearance">Appearance</string>
+    <string name="label_vincora_theme">Theme</string>
+    <string name="label_vincora_material_you">Material You</string>
+    <string name="desc_vincora_material_you">Use wallpaper colors instead of the Vincora green and purple palette.</string>
+    <string name="label_vincora_system">Follow system</string>
+    <string name="label_vincora_light">Light</string>
+    <string name="label_vincora_dark">Dark</string>
+    <string name="label_vincora_amoled">AMOLED black</string>
+    <string name="label_vincora_updates">Check for updates</string>
+    <string name="desc_vincora_updates">Check the official Vincora release on GitHub. Contacts are never included.</string>
+    <string name="title_vincora_upstream">Original project: HKr Contacts</string>
+    <string name="language_name_es" translatable="false">Español (parcial)</string>
+    <string name="label_vincora_report">Report a problem</string>
+    <string name="desc_vincora_report">Optional technical report; you review the draft before opening GitHub. Contacts are never included.</string>
 </resources>

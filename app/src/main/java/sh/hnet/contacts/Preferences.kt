@@ -14,6 +14,8 @@ import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import sh.hnet.contacts.model.ListSettings
+import sh.hnet.contacts.ui.theme.AppearanceMode
+import sh.hnet.contacts.ui.theme.AppearanceSettings
 
 // A damaged file starts over with the defaults rather than taking the app down on every start (found in Dialer's full review, 28 Nov 2026)
 private val Context.settings by preferencesDataStore("settings", corruptionHandler = ReplaceFileCorruptionHandler { emptyPreferences() })
@@ -22,6 +24,17 @@ private val Context.settings by preferencesDataStore("settings", corruptionHandl
 class Preferences(private val context: Context) {
     /** What the store holds; a file that can't be read reads as the defaults instead of failing every reader. */
     private val stored: Flow<Stored> get() = context.settings.data.catch { emit(emptyPreferences()) }
+
+    /** Vincora appearance: persisted separately from contact data and never sent to any server. */
+    val appearance: Flow<AppearanceSettings> = stored.map {
+        AppearanceSettings(
+            mode = it[APPEARANCE_MODE]?.let { name -> AppearanceMode.entries.firstOrNull { it.name == name } } ?: AppearanceMode.SYSTEM,
+            dynamicColor = it[DYNAMIC_COLOR] ?: false,
+        )
+    }.distinctUntilChanged()
+
+    suspend fun setAppearanceMode(mode: AppearanceMode) = context.settings.edit { it[APPEARANCE_MODE] = mode.name }
+    suspend fun setDynamicColor(enabled: Boolean) = context.settings.edit { it[DYNAMIC_COLOR] = enabled }
 
     /** Settings › List (SPEC §13.2). */
     val listSettings: Flow<ListSettings> = stored.map {
@@ -68,6 +81,8 @@ class Preferences(private val context: Context) {
     suspend fun restoreDefaults() = context.settings.edit { it.clear() }
 
     private companion object {
+        val APPEARANCE_MODE = stringPreferencesKey("appearance_mode")
+        val DYNAMIC_COLOR = booleanPreferencesKey("dynamic_color")
         val SORT_BY_LAST = booleanPreferencesKey("sort_by_last")
         val LAST_FIRST = booleanPreferencesKey("last_first")
         val COMPANY_LINE = booleanPreferencesKey("company_line")

@@ -1,0 +1,8 @@
+v0.1.0
+
+Changes:
+- Independent Vincora app identity and icon, based on HKr Contacts.
+- Shared green-purple Material 3 palette, System/Light/Dark/AMOLED themes and optional Material You.
+- GitHub update checks and user-confirmed installation of verified releases.
+- Optional problem reports with privacy-safe local diagnostics and preview.
+- Initial Spanish settings translations. Contacts stay in Android's normal contact storage.
