@@ -28,13 +28,18 @@ jobs:
         with:
           cache-disabled: true
       - name: Check that the real stable release is v0.1.0/code 6
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
           mkdir -p "$RUNNER_TEMP/vincora-live"
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-            https://api.github.com/repos/KoalaSan/Vincora/releases/latest > "$RUNNER_TEMP/vincora-live/release.json"
-          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
-            https://github.com/KoalaSan/Vincora/releases/download/v0.1.0/update.json > "$RUNNER_TEMP/vincora-live/update.json"
+          # CI-only metadata reference: hosted runner IPs can be denied on the
+          # unauthenticated API quota. The app itself will still use public
+          # HTTPS with no token, so the real update path isn't bypassed.
+          echo "Read release metadata via the read-only CI token"
+          gh api repos/KoalaSan/Vincora/releases/latest > "$RUNNER_TEMP/vincora-live/release.json"
+          echo "Read exact release manifest for independent comparison"
+          gh release download v0.1.0 --repo KoalaSan/Vincora --pattern update.json --dir "$RUNNER_TEMP/vincora-live"
           python3 scripts/test_live_updater.py preflight "$RUNNER_TEMP/vincora-live"
       - name: Install Android SDK and build ephemeral previous version
         shell: bash
