@@ -1,0 +1,28 @@
+name: Publish verified Vincora v0.1.1
+on:
+  push:
+    branches: ['release/icons-v0.1.1']
+    paths: ['.github/workflows/publish-icons-v0.1.1.yml']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Fetch signed build
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: KoalaSan/Vincora
+        run: |
+          set -euo pipefail
+          test "$(gh api repos/KoalaSan/Vincora/commits/HEAD --jq .sha)" = "a2489f07129d7f2f93982a9aad1b89aadb8c27c7"
+          test "$(gh release view --json tagName --jq .tagName)" = "v0.1.0"
+          gh run download 53148002137 --name "Vincora-signed-candidate" --dir candidate
+          cp "$(find candidate -name 'Vincora-0.1.1.apk')" .
+          cp "$(find candidate -name update.json)" .
+          echo 'ad681b2f85be8ba7b837135718536db80dc2478e2b1f95f9cd57abc718491703  Vincora-0.1.1.apk' > SHA256SUMS.txt
+          echo 'a28fdc3b7ed9cd5adf3c314078e9273831012ae1758a2b215991aed2e412f214  update.json' >> SHA256SUMS.txt
+          sha256sum -c SHA256SUMS.txt
+          gh release create v0.1.1 Vincora-0.1.1.apk update.json SHA256SUMS.txt --target a2489f07129d7f2f93982a9aad1b89aadb8c27c7 --title 'Vincora 0.1.1' --notes 'Nuevo icono adaptativo de estilo gótico y variante monocromática para Android 13 y posteriores. Se conserva la firma anterior.'
+          gh release view v0.1.1 --json assets --jq '.assets[].digest' | grep -Fx 'sha256:ad681b2f85be8ba7b837135718536db80dc2478e2b1f95f9cd57abc718491703'
