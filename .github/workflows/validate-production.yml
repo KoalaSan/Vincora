@@ -1,0 +1,66 @@
+name: Verify unsigned Vincora production build
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'app/**'
+      - 'gradle/**'
+      - 'gradlew'
+      - 'build.gradle.kts'
+      - 'settings.gradle.kts'
+      - 'gradle.properties'
+      - 'metadata/**'
+      - 'scripts/**'
+      - '.github/workflows/validate-production.yml'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vincora-unsigned-production
+  cancel-in-progress: false
+
+jobs:
+  unsigned-production:
+    if: github.repository == 'KoalaSan/Vincora' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install pinned Android SDK
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-37.2' 'build-tools;37.0.0'
+      - name: Test release build without any signing credentials
+        run: |
+          set -euo pipefail
+          python3 scripts/check_spanish_resources.py
+          bash ./gradlew --no-daemon :app:testDebugUnitTest :app:lintRelease :app:assembleRelease
+      - name: Verify the production package and unsigned state
+        shell: bash
+        run: |
+          set -euo pipefail
+          mapfile -t apks < <(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk')
+          [[ "${#apks[@]}" -eq 1 ]] || { echo "::error::Expected one production APK"; exit 1; }
+          python3 scripts/verify_unsigned_production.py --apk "${apks[0]}" --build-tools "$ANDROID_HOME/build-tools/37.0.0" --output unsigned-validation
+      - name: Store unsigned validation and test reports (not a release)
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vincora-unsigned-production-validation
+          if-no-files-found: warn
+          retention-days: 7
+          path: |
+            unsigned-validation/
+            app/build/reports/
+            app/build/test-results/
+            app/build/intermediates/lint_intermediate_text_report/**/lint-results*.txt
