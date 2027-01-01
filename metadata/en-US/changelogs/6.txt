@@ -5,4 +5,4 @@ Changes:
 - Shared green-purple Material 3 palette, System/Light/Dark/AMOLED themes and optional Material You.
 - GitHub update checks and user-confirmed installation of verified releases.
 - Optional problem reports with privacy-safe local diagnostics and preview.
-- Initial Spanish settings translations. Contacts stay in Android's normal contact storage.
+- Complete Spanish interface translation. Contacts stay in Android's normal contact storage.

@@ -1,6 +1,451 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Vincora</string>
+
+    <!-- Common -->
+    <string name="button_cancel">Cancelar</string>
+    <string name="button_close">Cerrar</string>
+    <string name="button_copy">Copiar</string>
+    <string name="button_restore">Restaurar</string>
+    <string name="content_description_back">Atrás</string>
+    <string name="msg_copied">Copiado</string>
+    <string name="msg_no_browser">No hay ninguna aplicación para abrir el enlace</string>
+
+    <!-- Contact list -->
+    <string name="title_contacts">Contactos</string>
+    <string name="msg_no_permission">Sin acceso a los contactos, no hay nada que mostrar aquí.</string>
+    <string name="desc_no_permission">Los contactos están almacenados por el sistema y las cuentas. La aplicación solo los muestra y permite modificarlos.</string>
+    <string name="button_allow_access">Permitir acceso</string>
+    <string name="button_open_app_settings">Abrir ajustes de la aplicación</string>
+    <string name="msg_no_contacts">Todavía no hay contactos.</string>
+    <string name="desc_no_contacts">Puedes añadir cuentas desde las aplicaciones que las sincronizan, como DAVx⁵. Sin una cuenta, los contactos se guardan solo en este teléfono.</string>
+    <string name="msg_all_hidden">Todas las cuentas están ocultas.</string>
+    <string name="desc_all_hidden">Contactos en el sistema: %1$s. No se muestra ninguna cuenta en la lista.</string>
+
+    <!-- List: favorites -->
+    <string name="label_favorites">Favoritos</string>
+    <string name="tooltip_star">Añadir a favoritos</string>
+    <string name="tooltip_unstar">Quitar de favoritos</string>
+
+    <!-- Editor -->
+    <string name="button_new_contact">Nuevo contacto</string>
+    <string name="tooltip_edit">Editar</string>
+    <string name="title_new_contact">Nuevo contacto</string>
+    <string name="title_edit_contact">Editar contacto</string>
+    <string name="button_save">Guardar</string>
+    <string name="desc_save_disabled">El contacto está vacío</string>
+    <string name="label_save_to_account">Guardar en la cuenta</string>
+    <string name="label_account">Cuenta: %1$s</string>
+    <string name="button_add_photo">Añadir foto</string>
+    <string name="button_change_photo">Cambiar foto</string>
+    <string name="menu_edit_photo">Editar foto</string>
+    <string name="menu_remove_photo">Quitar foto</string>
+    <string name="title_crop_photo">Recortar foto</string>
+    <string name="label_given_name">Nombre</string>
+    <string name="label_family_name">Apellidos</string>
+    <string name="label_prefix">Prefijo</string>
+    <string name="label_middle_name">Segundo nombre</string>
+    <string name="label_suffix">Sufijo</string>
+    <string name="label_phonetic_given">Nombre fonético</string>
+    <string name="label_phonetic_family">Apellidos fonéticos</string>
+    <string name="button_more_name_fields">Prefijo, segundo nombre, sufijo y fonética</string>
+    <string name="label_phone">Teléfono</string>
+    <string name="label_email">Correo electrónico</string>
+    <string name="label_type">Tipo</string>
+    <string name="button_add_phone">Añadir número</string>
+    <string name="button_add_email">Añadir correo electrónico</string>
+    <string name="button_add_address">Añadir dirección</string>
+    <string name="button_add_website">Añadir sitio web</string>
+    <string name="button_add_date">Añadir fecha</string>
+    <string name="button_add_relation">Añadir relación</string>
+    <string name="button_add_im">Añadir cuenta de mensajería</string>
+    <string name="button_add_sip">Añadir dirección SIP</string>
+    <string name="button_more_fields">Más campos</string>
+    <string name="menu_field_address">Dirección</string>
+    <string name="menu_field_company">Empresa y cargo</string>
+    <string name="menu_field_website">Sitio web</string>
+    <string name="menu_field_date">Fecha</string>
+    <string name="menu_field_relation">Relación</string>
+    <string name="menu_field_nickname">Apodo</string>
+    <string name="menu_field_im">Mensajería</string>
+    <string name="menu_field_sip">Dirección SIP</string>
+    <string name="menu_field_note">Nota</string>
+    <string name="label_street">Calle</string>
+    <string name="label_postcode">Código postal</string>
+    <string name="label_city">Ciudad</string>
+    <string name="label_region">Región</string>
+    <string name="label_country">País</string>
+    <string name="label_company">Empresa</string>
+    <string name="label_job_title">Cargo</string>
+    <string name="label_custom_label">Etiqueta personalizada…</string>
+    <string name="title_custom_label">Etiqueta personalizada</string>
+    <string name="menu_set_default">Establecer como predeterminado</string>
+    <string name="label_no_year">Sin año</string>
+    <string name="msg_joined_editing">Este contacto está vinculado a varias entradas (%1$d). Cada valor se guarda en la cuenta de origen. Los campos nuevos se guardarán en la cuenta: %2$s.</string>
+    <string name="label_read_only_value">%1$s, solo lectura</string>
+    <string name="msg_changed_while_editing">Este contacto cambió mientras lo editabas, probablemente por una sincronización. Si guardas, se sustituirán esos cambios.</string>
+    <string name="button_reload">Recargar</string>
+    <string name="msg_deleted_while_editing">Este contacto se eliminó mientras lo editabas. Si guardas, se volverá a crear.</string>
+    <string name="title_discard_changes">¿Descartar cambios?</string>
+    <string name="msg_discard_changes">No se han guardado los cambios de este contacto.</string>
+    <string name="button_keep_editing">Seguir editando</string>
+    <string name="button_discard">Descartar</string>
+    <string name="content_description_remove_value">Quitar</string>
+    <string name="error_save_failed">No se pudo guardar el contacto.</string>
+    <string name="error_photo_unreadable">No se puede leer esta imagen.</string>
+    <string name="error_photo_not_saved">Se guardó el contacto, pero no se pudo guardar su foto.</string>
+
+    <!-- Settings › Contacts -->
+    <string name="label_settings_contacts">Contactos</string>
+    <string name="desc_settings_contacts">Cuenta predeterminada para los contactos nuevos</string>
+    <string name="label_default_account">Cuenta predeterminada</string>
+    <string name="title_default_account">Cuenta predeterminada</string>
+
+    <!-- Delete, selection, share -->
+    <string name="title_actions">Acciones</string>
+    <string name="menu_share">Compartir</string>
+    <string name="desc_share_vcard">Archivo vCard</string>
+    <string name="menu_delete">Eliminar</string>
+    <string name="desc_delete_two">De ambas cuentas: %1$s</string>
+    <string name="desc_delete_many">De todas las cuentas (%1$d): %2$s</string>
+    <string name="desc_read_only_entry_stays">Se conservará la entrada de la cuenta de solo lectura (%1$s).</string>
+    <string name="desc_read_only_entries_stay">Se conservarán las entradas de las cuentas de solo lectura.</string>
+    <string name="msg_contact_deleted">Contacto eliminado: %1$s</string>
+    <string name="msg_contact_deleted_accounts">Contacto eliminado: %1$s (cuentas: %2$d)</string>
+    <string name="msg_contacts_deleted">Contactos eliminados: %1$d</string>
+    <string name="button_undo">Deshacer</string>
+    <string name="title_delete_contacts">¿Eliminar contactos (%1$d)?</string>
+    <string name="msg_delete_contacts">Los contactos se eliminarán de todas las cuentas en las que estén guardados.</string>
+    <string name="msg_delete_skips_read_only">Se omitirán los contactos de solo lectura (%1$d).</string>
+    <string name="button_delete">Eliminar</string>
+    <string name="title_selected">Seleccionados: %1$d</string>
+    <string name="content_description_close_selection">Cerrar selección</string>
+    <string name="content_description_select_all">Seleccionar todo</string>
+    <string name="tooltip_share">Compartir</string>
+    <string name="msg_starred">Añadidos a favoritos: %1$d</string>
+    <string name="msg_unstarred">Quitados de favoritos: %1$d</string>
+    <string name="tooltip_save_as_file">Guardar como archivo</string>
+    <string name="tooltip_delete">Eliminar</string>
+    <string name="desc_read_only_contacts">Contactos de solo lectura</string>
+    <string name="label_export_filename">contactos-%1$s.vcf</string>
+    <string name="msg_exported">Contactos guardados: %1$s (%2$s)</string>
+    <string name="error_export_failed">No se pudo guardar el archivo (%1$s).</string>
+
+    <!-- Accounts and moving -->
+    <string name="desc_accounts_shown">Visibles: %1$d de %2$d</string>
+    <string name="button_choose_accounts">Elegir cuentas</string>
+    <string name="msg_account_hidden">La cuenta está oculta en la lista (%1$s).</string>
+    <string name="menu_move_to_account">Mover a una cuenta</string>
+    <string name="desc_move_to_account">Copia los contactos a una cuenta y los elimina del teléfono</string>
+    <string name="msg_local_only_copy">Los contactos de este teléfono no se sincronizan con ningún lugar. Exportarlos a un archivo vCard es la única forma de conservar una copia fuera del teléfono.</string>
+    <string name="menu_move_account">Mover a otra cuenta</string>
+    <string name="title_move_contacts">¿Mover contactos (%1$d)?</string>
+    <string name="title_move_contact">¿Mover contacto (%1$s)?</string>
+    <string name="msg_move_contacts">Cada contacto se copiará a la cuenta elegida y se eliminará del teléfono. Llegará al servidor en la próxima sincronización.</string>
+    <string name="msg_move_contact">El contacto se copiará a la cuenta elegida y se eliminará de la actual. Llegará al servidor en la próxima sincronización.</string>
+    <string name="button_move">Mover</string>
+    <string name="label_moving">Moviendo…</string>
+    <string name="msg_contacts_moved">Contactos movidos: %1$d (%2$s)</string>
+    <string name="msg_contact_moved">Contacto movido: %1$s (%2$s)</string>
+    <string name="error_move_failed">No se pudieron mover los contactos (movidos: %1$d).</string>
+
+    <!-- Duplicates -->
+    <string name="title_duplicates">Duplicados</string>
+    <string name="desc_duplicates_intro">Fusionar en un contacto conserva una entrada y elimina las demás. Vincular no elimina nada y permite separar los contactos más adelante.</string>
+    <string name="label_reason_number">Mismo número</string>
+    <string name="label_reason_email">Mismo correo electrónico</string>
+    <string name="label_reason_name_email">Mismo nombre y correo electrónico</string>
+    <string name="button_merge_all">Vincular todos</string>
+    <string name="msg_no_duplicates">No se encontraron duplicados.</string>
+    <string name="title_same_person">¿La misma persona?</string>
+    <string name="label_after_merging">Después de vincular</string>
+    <string name="button_merge">Vincular</string>
+    <string name="button_not_same_person">No es la misma persona</string>
+    <string name="msg_merged">Contactos vinculados: %1$s</string>
+    <string name="msg_not_suggested">No se volverán a sugerir estos dos contactos.</string>
+    <string name="msg_duplicates_merged">Duplicados vinculados: %1$d</string>
+    <string name="label_join_with">Vincular con: %1$s</string>
+    <string name="desc_duplicates_count">Sugerencias: %1$d</string>
+    <string name="desc_no_suggestions">Sin sugerencias</string>
+    <string name="title_possible_duplicates">Posibles duplicados: %1$d</string>
+    <string name="desc_possible_duplicates">Las mismas personas pueden aparecer en distintas cuentas. Revísalas antes de vincularlas.</string>
+    <string name="button_review">Revisar</string>
+    <string name="tooltip_merge">Vincular</string>
+    <string name="label_more_avatars">+%1$d</string>
+    <string name="menu_join">Vincular con otro contacto</string>
+    <string name="menu_separate">Separar</string>
+    <string name="desc_entries">Entradas: %1$d</string>
+    <string name="title_separate">¿Separar contacto?</string>
+    <string name="msg_separate">Este contacto vincula varias entradas (%1$d: %2$s). Tras separarlo, cada entrada será un contacto independiente.</string>
+    <string name="button_separate">Separar</string>
+    <string name="msg_separated">Contacto separado: %1$s</string>
+    <string name="error_join_failed">No se pudieron vincular los contactos.</string>
+    <string name="label_merge_permanent">Fusionar en uno</string>
+    <string name="label_merge_join">Solo vincular</string>
+    <string name="desc_merge_permanent">Se conservará una entrada con los valores que elijas a continuación. Las demás se eliminarán.</string>
+    <string name="desc_merge_join">Las entradas se conservan en sus cuentas y aparecen como un único contacto. Podrás separarlas más adelante.</string>
+    <string name="label_entry_stays">Entrada que se conservará</string>
+    <string name="msg_entry_deleted">Se eliminará la entrada en %1$s.</string>
+    <string name="msg_entry_joined">La entrada en %1$s es de solo lectura. Solo se vinculará.</string>
+    <string name="label_merge_name">Nombre</string>
+    <string name="label_merge_photo">Foto</string>
+    <string name="button_merge_permanent">Fusionar en uno</string>
+    <string name="title_merge_permanent">¿Fusionar contactos?</string>
+    <string name="msg_merge_permanent">Se eliminarán las entradas de estas cuentas (%1$s). Esta acción no se puede deshacer.</string>
+    <string name="msg_merge_permanent_none">Los contactos se fusionarán en uno. Esta acción no se puede deshacer.</string>
+    <string name="msg_merged_permanent">Contactos fusionados en uno: %1$s</string>
+
+    <!-- Import and export -->
+    <string name="title_import_contact">Importar contacto</string>
+    <string name="title_import_contacts">Importar contactos</string>
+    <string name="label_import_to_account">Importar a la cuenta</string>
+    <string name="label_skip_existing">Omitir contactos existentes</string>
+    <string name="desc_skip_existing">Mismo nombre y número o correo electrónico</string>
+    <string name="label_import_count">Contactos en el archivo: %1$d; seleccionados: %2$d</string>
+    <string name="label_already_exists_suffix">(ya existe)</string>
+    <string name="msg_contact_exists">Este contacto ya existe (%1$s, %2$s).</string>
+    <string name="label_import_anyway">Importar de todos modos</string>
+    <string name="button_import">Importar</string>
+    <string name="label_importing">Importando…</string>
+    <string name="label_import_progress">Importados: %1$s de %2$s</string>
+    <string name="msg_fields_skipped">Se omitirán algunos campos de este archivo (%1$s, contactos: %2$d). La aplicación no los admite.</string>
+    <string name="error_unreadable_file">No se puede leer este archivo. No es un archivo vCard válido o está dañado.</string>
+    <string name="msg_file_no_contacts">Este archivo no contiene contactos.</string>
+    <string name="button_choose_other_file">Elegir otro archivo</string>
+    <string name="msg_imported">Contactos importados: %1$s (%2$s)</string>
+    <string name="msg_imported_skipped">Contactos importados: %1$s (%2$s). Omitidos: %3$s.</string>
+    <string name="error_import_failed">No se pudieron importar los contactos (importados: %1$s).</string>
+    <string name="button_undo_import">Deshacer importación</string>
+    <string name="title_export_all">Exportar todos los contactos</string>
+    <string name="desc_export_intro">Todos los contactos de las cuentas elegidas en un único archivo vCard. Es la única forma de conservar una copia fuera de las cuentas y del teléfono.</string>
+    <string name="label_group_file">Archivo</string>
+    <string name="label_with_photos">Con fotos</string>
+    <string name="desc_with_photos">El archivo será más grande (aprox. %1$s)</string>
+    <string name="label_size_mb">%1$d MB</string>
+    <string name="label_size_under_1mb">menos de 1 MB</string>
+    <string name="label_hidden_in_list_suffix">%1$s, oculta en la lista</string>
+    <string name="label_export_count">Contactos en el archivo: %1$s. Los contactos vinculados se cuentan una vez.</string>
+    <string name="button_save_as">Guardar como…</string>
+    <string name="label_exporting">Exportando…</string>
+    <string name="label_export_progress">Exportados: %1$s de %2$s</string>
+    <string name="label_import_file">Importar desde un archivo</string>
+    <string name="desc_import_file">Archivo vCard (.vcf)</string>
+    <string name="label_export_all">Exportar todos los contactos</string>
+    <string name="desc_export_all">Un único archivo vCard</string>
+    <string name="button_import_vcard">Importar desde un archivo vCard</string>
+    <string name="button_export_all_short">Exportar todos</string>
+
+    <!-- Later list (18 Nov 2026) -->
+    <string name="label_avatar_colors">Colores de los avatares</string>
+    <string name="label_avatar_colors_many">Variados</string>
+    <string name="label_avatar_colors_theme">Solo del tema</string>
+    <string name="menu_is_default">Predeterminado</string>
+
+    <!-- Search -->
+    <string name="content_description_search">Buscar</string>
+    <string name="hint_search">Buscar contactos</string>
+    <string name="content_description_clear">Borrar</string>
+    <string name="label_search_names">Nombres</string>
+    <string name="label_search_other_fields">Otros campos</string>
+    <string name="label_match_nickname">Apodo: %1$s</string>
+    <string name="label_match_phonetic">Fonética: %1$s</string>
+    <string name="label_match_email">Correo electrónico: %1$s</string>
+    <string name="label_match_company">Empresa: %1$s</string>
+    <string name="label_match_note">Nota: %1$s</string>
+    <string name="label_match_phone">%1$s: %2$s</string>
+    <string name="msg_no_results">Sin resultados (%1$s).</string>
+    <string name="desc_search_scope">La búsqueda incluye nombres, números, correos electrónicos, empresas y notas de las cuentas visibles en la lista.</string>
+    <string name="desc_hidden_not_searched">No se busca en las cuentas ocultas.</string>
+    <string name="button_search_all">Buscar en todas las cuentas</string>
+
+    <!-- Contact page -->
+    <string name="tooltip_call">Llamar</string>
+    <string name="tooltip_message">Mensaje</string>
+    <string name="tooltip_email">Correo electrónico</string>
+    <string name="tooltip_map">Mapa</string>
+    <string name="label_default_suffix">%1$s, predeterminado</string>
+    <string name="label_website">Sitio web</string>
+    <string name="msg_no_maps_app">No se encontró ninguna aplicación de mapas. Se ha copiado la dirección.</string>
+    <string name="title_sources">Orígenes</string>
+    <string name="label_local_contacts">Contactos locales</string>
+    <string name="label_read_only_suffix">%1$s, solo lectura</string>
+    <string name="msg_read_only_contact">Este contacto procede de una cuenta de solo lectura (%1$s). Solo se puede modificar o eliminar en %2$s.</string>
+    <string name="title_which_number">¿Qué número?</string>
+    <string name="title_which_address">¿Qué dirección?</string>
+    <string name="label_call_to">Llamar: %1$s</string>
+    <string name="label_message_to">Mensaje: %1$s</string>
+    <string name="label_email_to">Correo electrónico: %1$s</string>
+    <string name="label_remember_default">Recordar como predeterminado</string>
+    <string name="msg_contact_gone">Este contacto ya no existe.</string>
+    <string name="button_back_to_list">Volver a la lista</string>
+    <string name="content_description_photo">Foto: %1$s</string>
+    <string name="error_star_failed">No se pudieron actualizar los favoritos.</string>
+    <string name="error_no_app">No hay ninguna aplicación para esta acción (%1$s).</string>
+
+    <!-- Types of values -->
+    <string name="label_type_phone_mobile">Móvil</string>
+    <string name="label_type_phone_home">Casa</string>
+    <string name="label_type_phone_work">Trabajo</string>
+    <string name="label_type_phone_work_fax">Fax del trabajo</string>
+    <string name="label_type_phone_home_fax">Fax de casa</string>
+    <string name="label_type_phone_pager">Buscapersonas</string>
+    <string name="label_type_phone_main">Principal</string>
+    <string name="label_type_phone_other">Otro</string>
+    <string name="label_type_email_personal">Personal</string>
+    <string name="label_type_email_work">Trabajo</string>
+    <string name="label_type_email_other">Otro</string>
+    <string name="label_type_address_home">Casa</string>
+    <string name="label_type_address_work">Trabajo</string>
+    <string name="label_type_address_other">Otra</string>
+    <string name="label_type_website_homepage">Página de inicio</string>
+    <string name="label_type_website_blog">Blog</string>
+    <string name="label_type_website_work">Trabajo</string>
+    <string name="label_type_website_other">Otro</string>
+    <string name="label_type_date_birthday">Cumpleaños</string>
+    <string name="label_type_date_anniversary">Aniversario</string>
+    <string name="label_type_date_other">Otra</string>
+    <string name="label_type_sip_home">Casa</string>
+    <string name="label_type_sip_work">Trabajo</string>
+    <string name="label_type_sip_other">Otra</string>
+    <string name="label_type_relation_spouse">Cónyuge</string>
+    <string name="label_type_relation_partner">Pareja</string>
+    <string name="label_type_relation_child">Hijo/a</string>
+    <string name="label_type_relation_parent">Progenitor/a</string>
+    <string name="label_type_relation_mother">Madre</string>
+    <string name="label_type_relation_father">Padre</string>
+    <string name="label_type_relation_brother">Hermano</string>
+    <string name="label_type_relation_sister">Hermana</string>
+    <string name="label_type_relation_friend">Amigo/a</string>
+    <string name="label_type_relation_relative">Familiar</string>
+    <string name="label_type_relation_assistant">Asistente</string>
+    <string name="label_type_relation_manager">Responsable</string>
+    <string name="label_type_relation_domestic_partner">Pareja de hecho</string>
+    <string name="label_type_relation_referred_by">Recomendado por</string>
+
+    <!-- First run -->
+    <string name="label_step">Paso %1$d de %2$d</string>
+    <string name="msg_wizard_access">La aplicación muestra y modifica los contactos guardados en el sistema. Para ello, necesita permiso para acceder a ellos.</string>
+    <string name="label_no_internet">Los contactos se quedan en tu teléfono</string>
+    <string name="desc_no_internet">La aplicación solo utiliza la red para comprobar o descargar sus actualizaciones desde GitHub.</string>
+    <string name="label_sync_by_others">Otras aplicaciones sincronizan las cuentas</string>
+    <string name="desc_sync_by_others">Por ejemplo, DAVx⁵ con Nextcloud.</string>
+    <string name="button_not_now">Ahora no</string>
+    <string name="msg_wizard_backup">La copia de seguridad contiene los ajustes de la aplicación. No incluye los contactos, que se guardan en el sistema y las cuentas.</string>
+    <string name="button_next">Siguiente</string>
+    <string name="label_start_fresh">Empezar de cero</string>
+    <string name="desc_start_fresh">Ajustes predeterminados.</string>
+    <string name="desc_restore_backup_wizard">Elige un archivo JSON guardado en Ajustes.</string>
+    <string name="msg_wizard_accounts">Los contactos de estas cuentas aparecen en la lista. Puedes cambiarlo más adelante en Ajustes.</string>
+    <string name="msg_wizard_no_account">Todavía no hay ninguna cuenta. Puedes añadirlas desde aplicaciones que las sincronizan, como DAVx⁵. Los contactos locales funcionan sin cuenta.</string>
+    <string name="desc_new_contacts_here">Los contactos nuevos se guardarán aquí.</string>
+    <string name="msg_wizard_export_hint">Conviene exportar los contactos locales a un archivo vCard de vez en cuando (Ajustes › Exportar todos los contactos).</string>
+    <string name="button_done">Listo</string>
+
+    <!-- Accounts -->
+    <string name="title_accounts">Cuentas</string>
+    <string name="label_this_phone">En este teléfono</string>
+    <string name="label_account_count">%1$s, contactos: %2$s</string>
+    <string name="label_account_empty">%1$s, sin contactos</string>
+    <string name="label_local_count">Contactos locales: %1$s</string>
+    <string name="label_read_only">Solo lectura</string>
+
+    <!-- Settings › List -->
+    <string name="label_settings_list">Lista</string>
+    <string name="desc_settings_list">Ordenación, formato de nombre y empresa</string>
+    <string name="label_sort_by">Ordenar por</string>
+    <string name="label_sort_first">Nombre</string>
+    <string name="label_sort_last">Apellidos</string>
+    <string name="label_show_names">Formato de nombre</string>
+    <string name="label_name_first_last">Juan García</string>
+    <string name="label_name_last_first">García, Juan</string>
+    <string name="label_company_line">Empresa en una segunda línea</string>
+    <string name="desc_company_line">Debajo del nombre en la lista</string>
+
+    <!-- Settings › Backup -->
+    <string name="title_backup">Copia de seguridad</string>
+    <string name="desc_backup_row">Ajustes en un único archivo</string>
+    <string name="msg_backup_contents">La copia contiene los ajustes de la aplicación y las cuentas que aparecen en la lista.</string>
+    <string name="msg_backup_no_contacts">La copia de seguridad no incluye los contactos. Estos se guardan en el sistema y las cuentas; para conservar una copia en otro lugar, expórtalos a un archivo vCard.</string>
+    <string name="label_create_backup">Crear copia de seguridad</string>
+    <string name="label_last_backup">Última copia de seguridad: %s</string>
+    <string name="label_no_backup">Todavía no hay ninguna copia</string>
+    <string name="label_saving_backup">Guardando…</string>
+    <string name="label_restore_backup">Restaurar desde una copia</string>
+    <string name="desc_restore_backup">Elegir un archivo JSON</string>
+    <string name="msg_backup_saved"><![CDATA[Copia guardada como <b>%s</b>]]></string>
+    <string name="error_backup_write"><![CDATA[Vincora no pudo escribir <b>%s</b>.]]></string>
+    <string name="error_backup_not_ours"><![CDATA[<b>%s</b> no es una copia de seguridad de Vincora.]]></string>
+    <string name="error_backup_newer">Esta copia se creó con una versión más reciente de Vincora. Actualiza la aplicación para restaurarla.</string>
+    <string name="error_backup_unreadable"><![CDATA[Vincora no pudo leer <b>%s</b>.]]></string>
+    <string name="title_restore_confirm">¿Restaurar esta copia de seguridad?</string>
+    <string name="msg_restore_from"><![CDATA[<b>%1$s</b> – creada el %2$s con la versión %3$s.]]></string>
+    <string name="msg_restore_summary">Se sustituirán los ajustes actuales y la selección de cuentas visibles.</string>
+    <string name="msg_restored">Ajustes restaurados</string>
+    <string name="button_show">Mostrar</string>
+
+    <!-- Settings -->
+    <string name="title_settings">Ajustes</string>
+    <string name="content_description_settings">Ajustes</string>
+    <string name="title_settings_group_app">Aplicación</string>
+    <string name="title_settings_group_data">Datos</string>
+
+    <!-- Settings › Language -->
+    <string name="title_settings_language">Idioma</string>
+    <string name="language_system_default">Predeterminado del sistema</string>
+
+    <!-- Settings › Reset -->
+    <string name="title_settings_reset">Restablecer</string>
+    <string name="desc_settings_reset_row">Se conservarán los contactos</string>
+    <string name="desc_settings_reset">Todos los ajustes volverán a sus valores predeterminados, se mostrarán de nuevo todas las cuentas y la aplicación seguirá el idioma del sistema. Se conservarán los contactos.</string>
+    <string name="button_restore_defaults">Restaurar valores predeterminados</string>
+    <string name="title_confirm_restore_defaults">¿Restaurar los valores predeterminados?</string>
+    <string name="msg_confirm_restore_defaults">Todos los ajustes volverán a sus valores predeterminados, se mostrarán de nuevo todas las cuentas y la aplicación seguirá el idioma del sistema. Los contactos permanecerán tal como están.</string>
+    <string name="msg_defaults_restored">Ajustes predeterminados restaurados</string>
+
+    <!-- Settings › About -->
+    <string name="title_settings_about">Acerca de</string>
+    <string name="label_version_value">Versión %s</string>
+    <string name="whats_new_title">Novedades</string>
+    <string name="whats_new_badge">Nuevo</string>
+    <plurals name="whats_new_row_supporting">
+        <item quantity="one">Versión %1$s, %2$d cambio</item>
+        <item quantity="other">Versión %1$s, %2$d cambios</item>
+    </plurals>
+    <string name="whats_new_updated_snackbar">Actualizado a %1$s</string>
+    <string name="title_about_license">Licencia</string>
+    <string name="msg_license_english_only">Solo el texto original en inglés es legalmente vinculante.</string>
+    <string name="label_licenses">Licencias de código abierto</string>
+    <string name="desc_licenses">Componentes de código abierto utilizados por Vincora</string>
+    <string name="title_about_source">Código fuente</string>
+    <string name="msg_about_privacy">Los contactos se guardan en Android y las aplicaciones de tus cuentas gestionan su sincronización. Vincora solo usa Internet para buscar o descargar sus actualizaciones desde GitHub y no envía contactos.</string>
+
+    <!-- Saving to an account that syncs (the owner's D1–D4, 18 Nov 2026) -->
+    <string name="label_sending">Enviando al servidor (cuenta: %1$s)…</string>
+    <string name="msg_upload_rejected">El servidor no ha aceptado los cambios (cuenta: %1$s). Aún no se han guardado en ningún lugar.</string>
+    <string name="button_save_on_phone">Guardar en este teléfono</string>
+    <string name="button_discard_changes">Descartar cambios</string>
+    <string name="msg_saved_not_sent">Cambios guardados en este teléfono. Se enviarán en la próxima sincronización.</string>
+    <string name="msg_changes_rejected">El servidor no ha aceptado los cambios (%1$s)</string>
+    <string name="msg_deletion_rejected">El servidor no ha aceptado la eliminación de los contactos (%1$s)</string>
+    <!-- Widgets (SPEC §14, §17.8) -->
+    <string name="title_widget_favorites">Favoritos</string>
+    <string name="desc_widget_favorites">Contactos favoritos con sus fotos</string>
+    <string name="msg_widget_no_favorites">No hay favoritos. Marca un contacto como favorito en Vincora.</string>
+    <string name="msg_widget_no_permission">Sin acceso a los contactos.</string>
+    <string name="button_open_contacts">Abrir Vincora</string>
+    <string name="title_widget_contact">Contacto</string>
+    <string name="desc_widget_contact">Un contacto con botones para llamar y enviar un mensaje.</string>
+    <string name="title_choose_contact">Elegir un contacto</string>
+    <string name="msg_widget_deleted">Este contacto se ha eliminado.</string>
+    <string name="msg_widget_hidden">La cuenta de este contacto está oculta.</string>
+    <string name="button_choose_another">Elegir otro</string>
+    <string name="label_widget_small_button">Botón en tamaño 1 × 1</string>
+    <string name="label_no_button">Sin botón</string>
+    <string name="label_change_contact">Cambiar contacto</string>
+    <string name="title_country_code">Prefijo internacional</string>
+    <string name="label_no_country_code">Sin prefijo internacional</string>
+    <string name="content_description_country">Prefijo internacional: %1$s</string>
+    <string name="msg_upload_rejected_kept">El servidor no ha aceptado los cambios (cuenta: %1$s). Se han guardado en este teléfono.</string>
     <string name="title_vincora_appearance">Apariencia</string>
     <string name="label_vincora_theme">Tema</string>
     <string name="label_vincora_material_you">Material You</string>
@@ -12,29 +457,6 @@
     <string name="label_vincora_updates">Buscar actualizaciones</string>
     <string name="desc_vincora_updates">Comprueba la versión oficial de Vincora en GitHub. Nunca se envían contactos.</string>
     <string name="title_vincora_upstream">Proyecto original: HKr Contacts</string>
-    <string name="label_no_internet">Los contactos se quedan en tu teléfono</string>
-    <string name="desc_no_internet">La aplicación solo utiliza la red para comprobar o descargar sus actualizaciones desde GitHub.</string>
-    <string name="msg_about_privacy">Los contactos se guardan en Android y las aplicaciones de tus cuentas gestionan su sincronización. Vincora solo usa Internet para buscar o descargar sus actualizaciones desde GitHub y no envía contactos.</string>
-    <string name="title_settings">Ajustes</string>
-    <string name="content_description_settings">Ajustes</string>
-    <string name="title_settings_group_app">Aplicación</string>
-    <string name="title_settings_group_data">Datos</string>
-    <string name="title_settings_language">Idioma</string>
-    <string name="language_system_default">Predeterminado del sistema</string>
-    <string name="title_settings_about">Acerca de</string>
-    <string name="title_about_source">Código fuente</string>
-    <string name="button_save">Guardar</string>
-    <string name="button_cancel">Cancelar</string>
-    <string name="label_version_value">Versión %s</string>
-    <string name="title_accounts">Cuentas</string>
-    <string name="title_backup">Copia de seguridad</string>
-    <string name="title_settings_reset">Restablecer</string>
-    <string name="label_settings_list">Lista</string>
-    <string name="label_settings_contacts">Contactos</string>
-    <string name="title_duplicates">Duplicados</string>
-    <string name="label_import_file">Importar archivo</string>
-    <string name="label_export_all">Exportar todos</string>
-    <string name="button_open_contacts">Abrir Vincora</string>
     <string name="label_vincora_report">Reportar un problema</string>
     <string name="desc_vincora_report">Informe técnico opcional: revisa el borrador antes de abrir GitHub. Nunca se incluyen contactos.</string>
 </resources>

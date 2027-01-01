@@ -466,7 +466,7 @@
     <string name="label_vincora_updates">Check for updates</string>
     <string name="desc_vincora_updates">Check the official Vincora release on GitHub. Contacts are never included.</string>
     <string name="title_vincora_upstream">Original project: HKr Contacts</string>
-    <string name="language_name_es" translatable="false">Español (parcial)</string>
+    <string name="language_name_es" translatable="false">Español</string>
     <string name="label_vincora_report">Report a problem</string>
     <string name="desc_vincora_report">Optional technical report; you review the draft before opening GitHub. Contacts are never included.</string>
 </resources>

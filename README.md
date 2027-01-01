@@ -67,7 +67,7 @@ Optional reports: Settings → Report a problem stores only bounded local techni
 
 - **List**: Sort order, name format, a company line, avatar colors
 - **Backup and restore** of settings to a file you choose; contacts are never in it
-- **Language**: English or Polish, independent of the system language; initial Spanish strings for appearance, updates and main settings (partial)
+- **Language**: English, Spanish and Polish, independent of the system language
 
 ## Permissions
 

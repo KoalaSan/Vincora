@@ -5,4 +5,4 @@ Zmiany:
 - Wspólny zielono-fioletowy wygląd Material 3, jasny/ciemny/AMOLED i opcjonalne Material You.
 - Aktualizacje GitHub i potwierdzana przez użytkownika instalacja zweryfikowanych wydań.
 - Opcjonalne raporty z lokalną diagnostyką i podglądem.
-- Kontakty nadal są przechowywane przez Androida.
+- Pełne tłumaczenie interfejsu na hiszpański. Kontakty nadal są przechowywane przez Androida.

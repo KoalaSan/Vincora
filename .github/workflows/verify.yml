@@ -25,6 +25,8 @@ jobs:
         run: |
           set -euo pipefail
           "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-37.2' 'build-tools;37.0.0'
+      - name: Check Spanish resource parity and placeholders
+        run: python3 scripts/check_spanish_resources.py
       - name: Test, lint and assemble debug
         run: bash ./gradlew --no-daemon :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
       - name: Verify debug APK signature
@@ -38,5 +40,6 @@ jobs:
           if-no-files-found: warn
           path: |
             app/build/reports/
+            app/build/intermediates/lint_intermediate_text_report/**/lint-results*.txt
             app/build/test-results/
             app/build/outputs/apk/debug/*.apk

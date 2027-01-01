@@ -32,7 +32,7 @@ Stable release only: do not advertise a draft, pre-release, unverified APK, or m
 
 ## Appearance
 
-`SuitePalette.kt` reproduces the suite's shared fixed green/purple color roles, with System/Light/Dark/AMOLED preferences and optional Material You in Settings. Existing widget layout and account functionality are unchanged. Spanish translation is initial/partial; original English and Polish translations remain available.
+`SuitePalette.kt` reproduces the suite's shared fixed green/purple color roles, with System/Light/Dark/AMOLED preferences and optional Material You in Settings. Existing widget layout and account functionality are unchanged. Spanish covers all translatable Android strings and plurals; original English and Polish translations remain available. Resource names and format placeholders are checked against the source.
 
 ## Optional GitHub reports
 

@@ -5,4 +5,4 @@ Cambios:
 - Material 3 verde y morado, temas del sistema/claro/oscuro/AMOLED y Material You opcional.
 - Actualizaciones desde GitHub, verificadas y confirmadas por el usuario.
 - Informes opcionales con diagnóstico local y vista previa.
-- Traducción inicial de Ajustes al español. Los contactos siguen almacenados en Android.
+- Traducción completa de la interfaz al español. Los contactos siguen almacenados en Android.
