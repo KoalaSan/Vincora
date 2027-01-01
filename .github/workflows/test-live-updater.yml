@@ -1,0 +1,118 @@
+name: Test live Vincora updater (no publication)
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: vincora-signed-candidate
+  cancel-in-progress: false
+
+jobs:
+  live-updater:
+    if: github.repository == 'KoalaSan/Vincora' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: vincora-release
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '21'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-disabled: true
+      - name: Check that the real stable release is v0.1.0/code 6
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/vincora-live"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            https://api.github.com/repos/KoalaSan/Vincora/releases/latest > "$RUNNER_TEMP/vincora-live/release.json"
+          curl --fail --silent --show-error --location --proto '=https' --proto-redir '=https' \
+            https://github.com/KoalaSan/Vincora/releases/download/v0.1.0/update.json > "$RUNNER_TEMP/vincora-live/update.json"
+          python3 scripts/test_live_updater.py preflight "$RUNNER_TEMP/vincora-live"
+      - name: Install Android SDK and build ephemeral previous version
+        shell: bash
+        run: |
+          set -euo pipefail
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'platforms;android-37.2' 'build-tools;37.0.0'
+          # Only replace the previous version number in this isolated runner; no source or updater changes.
+          python3 - <<'PY'
+          from pathlib import Path
+          p = Path("app/build.gradle.kts")
+          text = p.read_text()
+          for old, new in [('versionCode = 6', 'versionCode = 5'), ('versionName = "0.1.0"', 'versionName = "0.0.9"')]:
+              assert text.count(old) == 1
+              text = text.replace(old, new)
+          p.write_text(text)
+          PY
+          bash ./gradlew --no-daemon :app:assembleRelease
+          git restore app/build.gradle.kts
+      - name: Sign ephemeral previous version with established identity
+        shell: bash
+        env:
+          KS_BASE64: ${{ secrets.VINCORA_KEYSTORE_BASE64 }}
+          KS_STORE_PASSWORD: ${{ secrets.VINCORA_STORE_PASSWORD }}
+          KS_ALIAS: ${{ secrets.VINCORA_KEY_ALIAS }}
+          KS_KEY_PASSWORD: ${{ secrets.VINCORA_KEY_PASSWORD }}
+          SIGNER_PIN: ${{ vars.VINCORA_SIGNER_SHA256 }}
+        run: |
+          set -euo pipefail
+          for required in KS_BASE64 KS_STORE_PASSWORD KS_ALIAS KS_KEY_PASSWORD SIGNER_PIN; do
+            [[ -n "${!required}" ]] || { echo "::error::Missing required signing configuration: $required"; exit 1; }
+          done
+          umask 077
+          temporary="$(mktemp -d "$RUNNER_TEMP/vincora-live-signing.XXXXXXXX")"
+          trap 'rm -rf "$temporary"' EXIT
+          printf '%s' "$KS_BASE64" | base64 --decode > "$temporary/release.keystore"
+          unset KS_BASE64
+          SDK_TOOLS="$ANDROID_HOME/build-tools/37.0.0"
+          mapfile -t apks < <(find app/build/outputs/apk/release -maxdepth 1 -type f -name '*.apk')
+          [[ "${#apks[@]}" -eq 1 ]]
+          "$SDK_TOOLS/zipalign" -f -P 16 4 "${apks[0]}" "$temporary/aligned.apk"
+          mkdir -p "$RUNNER_TEMP/vincora-live/previous"
+          APK="$RUNNER_TEMP/vincora-live/previous/Vincora-0.0.9.apk"
+          "$SDK_TOOLS/apksigner" sign --ks "$temporary/release.keystore" --ks-key-alias "$KS_ALIAS" \
+            --ks-pass env:KS_STORE_PASSWORD --key-pass env:KS_KEY_PASSWORD \
+            --v4-signing-enabled false --out "$APK" "$temporary/aligned.apk"
+          python3 scripts/verify_release_candidate.py --apk "$APK" --build-tools "$SDK_TOOLS" \
+            --tag v0.0.9 --version-code 5 --signer-sha256 "$SIGNER_PIN"
+          # The isolated temporary key directory is destroyed here; no APK or signing state is uploaded.
+      - name: Start clean Android emulator
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo chmod a+rw /dev/kvm
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --install 'emulator' 'platform-tools' 'system-images;android-35;google_apis;x86_64'
+          echo no | "$ANDROID_HOME/cmdline-tools/latest/bin/avdmanager" create avd --name vincora-live \
+            --package 'system-images;android-35;google_apis;x86_64' --force
+          nohup "$ANDROID_HOME/emulator/emulator" -avd vincora-live -no-window -no-audio -no-snapshot \
+            -gpu swiftshader_indirect -no-boot-anim > "$RUNNER_TEMP/vincora-emulator.log" 2>&1 &
+          timeout 300 adb wait-for-device
+          timeout 300 bash -c 'until [[ "$(adb shell getprop sys.boot_completed | tr -d "\r")" == 1 ]]; do sleep 5; done'
+          adb shell input keyevent 82
+          adb shell settings put global window_animation_scale 0
+          adb shell settings put global transition_animation_scale 0
+          adb shell settings put global animator_duration_scale 0
+      - name: Exercise actual updater against published GitHub release
+        env:
+          SIGNER_PIN: ${{ vars.VINCORA_SIGNER_SHA256 }}
+        run: python3 scripts/test_live_updater.py device "$RUNNER_TEMP/vincora-live" --build-tools "$ANDROID_HOME/build-tools/37.0.0"
+      - name: Remove ephemeral APKs and shut down emulator
+        if: always()
+        run: |
+          adb emu kill || true
+          rm -rf "$RUNNER_TEMP/vincora-live" "$RUNNER_TEMP"/vincora-live-signing.* app/build/outputs/apk/release
+      - name: Save sanitized test result only
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: Vincora-live-updater-result
+          path: live-updater-report.json
+          if-no-files-found: warn
+          retention-days: 7
