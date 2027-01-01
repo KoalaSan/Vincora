@@ -1,0 +1,4 @@
+v0.1.1
+
+Aspecto:
+- Nuevo icono adaptativo de agenda con silueta de plata y variante monocromática para lanzadores compatibles.

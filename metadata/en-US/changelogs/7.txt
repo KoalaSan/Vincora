@@ -1,0 +1,4 @@
+v0.1.1
+
+Appearance:
+- New adaptive address book icon with a silver silhouette and a monochrome version for themed launchers.
