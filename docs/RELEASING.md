@@ -16,6 +16,25 @@ Use JDK 21, the committed Gradle wrapper, SDK Platform 37.2, and Build Tools 37.
 
 A debug APK is **not** a production update. Sign the release APK with a dedicated, securely stored production signing key, never the default debug key. Keep the same signing identity on each release. Do not publish keystores, passphrases or signing configuration containing secrets. Validate the final signed file with `apksigner verify --print-certs`, inspect its manifest `applicationId`, `versionCode`, and `versionName`, and test installing it as an update on a device with the previous production APK, checking contacts access, settings, widgets, import/export, and update rejection behavior.
 
+## Manual signed candidate (no publication)
+
+The `.github/workflows/release-candidate.yml` workflow runs only on explicit dispatch on the `main` branch in `KoalaSan/Vincora`. Its GitHub token is read-only. It does not create, edit or publish a Release. It prepares a candidate APK, `update.json` and the public certificate verification output as a reviewable Actions artifact.
+
+Before any signed candidate is created, the repository maintainer should configure the protected GitHub environment `vincora-release`, preferably with approval reviewers and branch restrictions. Keep a securely backed-up, dedicated production key for Vincora; an update must use the same certificate as the installed stable app. The workflow never generates a replacement or uses the debug key.
+
+| Environment secret | Purpose |
+|---|---|
+| `VINCORA_KEYSTORE_BASE64` | Persistent production keystore encoded as base64. |
+| `VINCORA_STORE_PASSWORD` | Keystore password. |
+| `VINCORA_KEY_ALIAS` | Production signer alias. |
+| `VINCORA_KEY_PASSWORD` | Key password. |
+
+Set environment variable `VINCORA_SIGNER_SHA256` to the public SHA-256 certificate fingerprint of the chosen release signing identity, not a file hash. The verifier fails closed on a mismatch. Do not copy secret values into source, logs, chat or issue trackers. The temporary keystore is created with restrictive permissions in the runner's temp directory, used via environment-supplied passwords and removed when the step ends.
+
+Dispatch the candidate workflow with the expected version tag and Android versionCode (currently `v0.1.0` and `6`). The workflow tests and lints the project, builds one unsigned release APK, aligns and signs it, verifies that its package is exactly `es.koalasan.vincora`, checks that it is not debuggable, verifies the signer fingerprint and SDK declarations, and computes the manifest hash after signing. The `es.koalasan.vincora.debug` package is rejected.
+
+No signing configuration has been created by this source change. A successful CI debug build is not permission to publish a stable release. Download the signed candidate and validate the first installation and, on future versions, an update from the previous production APK using the same public certificate. Only after explicit release approval should a maintainer attach the verified candidate to a stable GitHub Release.
+
 For release tag `v0.1.0`, attach the signed APK and `update.json` as GitHub release assets. The metadata must describe the exact signed APK binary; compute the SHA-256 after signing. The updater uses the GitHub release API and confirms updates in Android’s installer. Sample structure (not valid production data):
 
 ```json

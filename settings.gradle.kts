@@ -19,5 +19,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "Contacts"
+rootProject.name = "Vincora"
 include(":app")

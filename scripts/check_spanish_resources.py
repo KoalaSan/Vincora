@@ -28,9 +28,12 @@ for key in sorted(required):
     if original.tag == "plurals":
         src_items = {item.attrib["quantity"]: item for item in original}
         es_items = {item.attrib["quantity"]: item for item in translation}
-        assert src_items.keys() == es_items.keys(), f"Plural categories differ: {key}"
-        for quantity in src_items:
-            assert signature("".join(src_items[quantity].itertext())) == signature("".join(es_items[quantity].itertext())), f"Invalid plural placeholders: {key}/{quantity}"
+        # CLDR Spanish cardinal rules also use 'many'; English's default 'other'
+        # is the corresponding semantic fallback and carries identical formatting.
+        assert set(es_items) == set(src_items) | {"many"}, f"Plural categories differ: {key}"
+        for quantity, translated in es_items.items():
+            reference = src_items[quantity] if quantity in src_items else src_items["other"]
+            assert signature("".join(reference.itertext())) == signature("".join(translated.itertext())), f"Invalid plural placeholders: {key}/{quantity}"
     else:
         text = "".join(translation.itertext())
         assert text.strip(), f"Empty Spanish resource: {key}"

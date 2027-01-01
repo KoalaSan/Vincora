@@ -409,6 +409,7 @@
     <string name="whats_new_badge">Nuevo</string>
     <plurals name="whats_new_row_supporting">
         <item quantity="one">Versión %1$s, %2$d cambio</item>
+        <item quantity="many">Versión %1$s, %2$d cambios</item>
         <item quantity="other">Versión %1$s, %2$d cambios</item>
     </plurals>
     <string name="whats_new_updated_snackbar">Actualizado a %1$s</string>

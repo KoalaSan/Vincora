@@ -1,110 +1,73 @@
-# Vincora
+<div align="center">
+  <img src="metadata/en-US/icon.png" width="104" alt="Icono de Vincora">
+  <h1>Vincora</h1>
+  <p>Tu agenda Android. Contactos privados, organizados y siempre a tu alcance.</p>
+  <a href="https://github.com/KoalaSan/Vincora/actions/workflows/verify.yml"><img alt="Verificación" src="https://github.com/KoalaSan/Vincora/actions/workflows/verify.yml/badge.svg"></a>
+  <a href="LICENSE"><img alt="Licencia GPL-3.0" src="https://img.shields.io/badge/licencia-GPL--3.0-blue"></a>
+</div>
 
-A private address book for Android: the contacts already on your phone, with favorites, search in every field, merging of duplicates and vCard import and export, with local contact storage and a dedicated GitHub updater.
+## Qué es Vincora
 
-**Development version**: 0.1.0 (versionCode 6)
+Vincora es una agenda de contactos basada en el proveedor de contactos de Android. No crea una cuenta propia ni sube la agenda a un servidor. Puedes utilizarla con contactos locales o con las cuentas que tu sistema sincroniza, como CardDAV mediante DAVx⁵.
 
-Source code and releases: [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora)
+- **Contactos:** lista, buscador por múltiples campos, favoritos, perfiles, fotos, llamadas, mensajes y correo electrónico.
+- **Organización:** cuentas visibles, etiquetas, selección múltiple, sugerencias de duplicados, vinculación y fusión con confirmación.
+- **Importar y exportar:** vCard 2.1, 3.0 y 4.0, selección de cuentas, fotos opcionales y deshacer importaciones.
+- **Widgets:** contacto individual y favoritos; respetan la configuración del teléfono.
+- **Diseño:** Material 3 Expressive con la paleta verde y morada de la colección, modos claro, oscuro y AMOLED, Material You opcional.
+- **Idiomas:** español, inglés y polaco. La paridad de recursos en español se verifica automáticamente.
+- **Actualizaciones:** comprueba GitHub Releases y verifica paquete, versión, hash y certificado antes de ofrecer el instalador de Android.
+- **Informes:** diagnóstico opcional, local y revisable; el usuario decide si abre un borrador de incidencia en GitHub.
 
-Based on [HKr Contacts](https://git.hnet.sh/hkr/contacts) v0.2.3, commit `4229db1c8f965f8bb5d9ed7052de4f0b5f598286` (copyright and history retained; GPL-3.0).
+## Descarga y estado
 
-Vincora bug reports: [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora/issues). The original project retains its own [upstream issues](https://github.com/legal-hkr/contacts/issues).
+El proyecto está en desarrollo. Las APK de **prueba** son artefactos de [GitHub Actions](https://github.com/KoalaSan/Vincora/actions/workflows/verify.yml), disponibles cuando finaliza una compilación correcta. No equivalen a una versión estable. Las futuras versiones estables, firmadas con una clave persistente de Vincora, estarán en [GitHub Releases](https://github.com/KoalaSan/Vincora/releases) únicamente después de su verificación y aprobación.
 
-## Overview
+- Android 14 (API 34) o superior.
+- Identificador estable: `es.koalasan.vincora`.
+- Identificador de prueba: `es.koalasan.vincora.debug`.
+- Versión de desarrollo actual: **0.1.0**, código de versión 6.
 
-Vincora shows and changes contacts kept in Android’s contact provider. Account sync remains the responsibility of your selected account apps, e.g. [DAVx⁵](https://www.davx5.com/) with CardDAV. Vincora itself only uses the network for its own GitHub release checks and downloads; it does not transmit the address book. No accounts of its own, ads, or analytics.
+Las capturas del proyecto original se han retirado de la documentación de Vincora para no presentarlas como capturas propias. Las nuevas capturas deberán obtenerse de una compilación real.
 
-Appearance: the shared green/purple Material 3 palette, persisted System/Light/Dark/AMOLED themes, and opt-in Material You. Original contacts features are preserved.
+## Privacidad y permisos
 
-Optional reports: Settings → Report a problem stores only bounded local technical crash summaries (no exception messages or contact data). The user can clear diagnostics, choose whether to include crash summaries, review the exact text, and then optionally open a GitHub issue draft in their browser. Nothing is automatically uploaded.
+| Permiso | Motivo |
+|---|---|
+| Leer y escribir contactos | Mostrar, editar e importar la agenda de Android. |
+| Internet | Consultar las versiones y descargar sus APK desde GitHub. No se transmite la agenda. |
+| Solicitar instalación de paquetes | Abrir el instalador de Android después de verificar una actualización; requiere autorización del usuario. |
 
-## Upstream screenshots (not verified Vincora screenshots)
+Más información: [privacidad](PRIVACY.md). Para reportar problemas, usa Ajustes → **Reportar un problema** o las [incidencias de Vincora](https://github.com/KoalaSan/Vincora/issues). No publiques nombres, números de teléfono ni una copia de tu agenda.
 
-<img src="metadata/en-US/images/phoneScreenshots/1.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/2.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/3.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/4.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/5.png" width="200"/> <img src="metadata/en-US/images/phoneScreenshots/6.png" width="200"/>
+## Desarrollo
 
-## Features
-
-### List and search
-
-- **Favorites**: At the top of the list, then the contacts under their letters, sorted by last name or by first name
-- **Avatars**: Photos, or colored avatars with initials
-- **Fast scroll**: A scroll thumb that shows the current letter
-- **Search**: Names, nicknames, numbers, email addresses, companies and notes, with the match highlighted; numbers with or without the country code
-
-### Contact page and editor
-
-- **Quick actions**: Call, message and email in one tap, with one default number for calls and messages
-- **Details**: Numbers, email addresses, addresses, websites, dates, relationships, messaging and SIP addresses, notes; touch and hold to copy
-- **Editor**: Every kind of detail with your own labels, and a photo picked and cropped on the phone
-- **Phone numbers**: Pick a country from a list to add its calling code and format the number the way it is written in that country
-- **Create contact**: From other apps, such as the phone app
-- **Undo**: Deleting takes effect at once and can be undone; contacts can be shared as a vCard file
-
-### Accounts
-
-- **Visibility**: Show or hide each account’s contacts; messaging apps’ accounts start hidden
-- **Local contacts**: Kept only on the phone; they can be moved to an account, with Undo
-- **Rejected changes**: When an account’s server doesn’t accept a change or a deletion, as with a read-only address book, the app says so
-
-### Duplicates
-
-- **Suggestions**: By a shared number or email address, never by a name alone
-- **Merge**: Merge entries permanently into one contact, choosing what stays, or only join them
-- **Not the same person**: These answers are kept by the phone’s contacts storage, not by the app
-
-### Import and export
-
-- **vCard import**: Versions 2.1, 3.0 and 4.0, opened from another app, shared, or picked, including the character sets of older phones; contacts already on the phone are marked, and an import can be undone
-- **vCard export**: All contacts, or chosen accounts, to one file, with or without photos
-
-### Widgets
-
-- **Favorites**: Your favorite contacts with their photos, as many as fit in the widget; a tap opens the contact
-- **Contact**: One person’s round photo and name with Call and Message buttons, from 1 × 1 up
-- **Without a background**: Directly on the wallpaper, in your phone’s colors, updated whenever your contacts change
-
-### Settings
-
-- **List**: Sort order, name format, a company line, avatar colors
-- **Backup and restore** of settings to a file you choose; contacts are never in it
-- **Language**: English, Spanish and Polish, independent of the system language
-
-## Permissions
-
-- **Contacts** (read and write): The contacts themselves
-- **Internet**: only the app’s GitHub release metadata and APK downloads
-- **Request install packages**: hand verified update APKs to Android’s installer with user confirmation
-
-## Requirements
-
-- Android 14 (API level 34) or higher
-
-## Building
+Requisitos: JDK 21, SDK Android 37.2 y Build Tools 37.0.0. Gradle utiliza el wrapper del repositorio.
 
 ```bash
 git clone https://github.com/KoalaSan/Vincora.git
 cd Vincora
-./gradlew assembleDebug
+python3 scripts/check_spanish_resources.py
+bash ./gradlew :app:testDebugUnitTest :app:lintDebug :app:assembleDebug
 ```
 
-Set the Android SDK path in `local.properties` (`sdk.dir=…`) first. Unit tests run with `./gradlew test`.
+- [Guía de contribución](CONTRIBUTING.md).
+- [Procedimiento de compilación y firma de candidatos](docs/RELEASING.md).
+- [Licencia y atribución](docs/ATTRIBUTION.md).
 
-## Contributing
+## Organización
 
-Vincora changes and releases will be maintained at [KoalaSan/Vincora](https://github.com/KoalaSan/Vincora). The original project is independently maintained at [git.hnet.sh/hkr/contacts](https://git.hnet.sh/hkr/contacts); upstream issues and source remain available through its [read-only GitHub mirror](https://github.com/legal-hkr/contacts).
+```text
+app/        Aplicación Kotlin/Jetpack Compose, recursos y pruebas
+docs/       Atribución y procedimiento de entrega
+metadata/   Descripciones y notas de versión localizadas
+scripts/    Validadores reproducibles
+.github/    Verificación CI y preparación manual de candidatos
+gradle/     Wrapper y dependencias versionadas
+```
 
-## Tech stack
+No se incluyen APKs compiladas, claves de firma, contraseñas ni datos privados en el árbol de código.
 
-- **Language**: Kotlin
-- **Min SDK**: Android 14 (API 34), **target SDK**: API 37
-- **UI**: Jetpack Compose with Material 3 Expressive
-- **Data**: The system’s contacts provider (ContactsContract), DataStore
-- **Phone numbers**: libphonenumber
+## Licencia y origen
 
-## License
-
-[GPL-3.0](https://www.gnu.org/licenses/gpl-3.0.en.html)
-
-## Acknowledgments
-
-- [Claude](https://claude.ai) by Anthropic – AI assistant that provided valuable support during the development process, helping with code implementation, architecture decisions, and documentation
+Vincora deriva de [HKr Contacts](https://git.hnet.sh/hkr/contacts) v0.2.3, commit [4229db1c8f965f8bb5d9ed7052de4f0b5f598286](https://github.com/legal-hkr/contacts/commit/4229db1c8f965f8bb5d9ed7052de4f0b5f598286), y respeta su historial, créditos y licencia [GPL-3.0](LICENSE). Se conserva el espejo original de [legal-hkr/contacts](https://github.com/legal-hkr/contacts) como referencia. Las contribuciones y notas de HKr siguen disponibles en [atribución](docs/ATTRIBUTION.md).

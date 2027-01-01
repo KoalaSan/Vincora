@@ -1,0 +1,5 @@
+Vincora es una agenda privada para Android basada en HKr Contacts. Consulta y organiza los contactos almacenados en el sistema, sin cuentas propias, anuncios ni analítica.
+
+Busca por varios campos, guarda favoritos, organiza las cuentas visibles, descubre duplicados y vincula o fusiona contactos con confirmación. Importa y exporta archivos vCard, usa widgets de favoritos y personaliza la interfaz Material 3 con verde y morado, modo sistema, claro, oscuro y AMOLED, o Material You.
+
+El acceso a Internet se usa únicamente para consultar y descargar sus actualizaciones desde GitHub. Los informes técnicos son opcionales, se revisan antes de abrir un borrador de incidencia y no incluyen contactos. La interfaz está disponible en español, inglés y polaco.
